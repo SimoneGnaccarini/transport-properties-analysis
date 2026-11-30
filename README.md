@@ -1,13 +1,13 @@
 # Solubility Analysis
 
-Analysis of experimental gas-solubility data using the reusable models provided by [`transport-models`](https://github.com/SimoneGnaccarini/transport-models).
+Analysis of experimental transport properties data, namely solubility, diffusivity and permeability, using the reusable models provided by [`transport-models`](https://github.com/SimoneGnaccarini/transport-models).
 
 This repository contains **experimental data and executable analysis scripts**. The reusable scientific functions are maintained separately in `transport-models` so that they can also be used by other research projects.
 
 ## Repository structure
 
 ```text
-solubility-analysis/
+transport-properties-analysis/
 ├── EXP_DATA/           # experimental input data, generally CSV files
 ├── SOLUBILITY/         # executable analysis scripts
 ├── OUTPUT/             # generated figures and results; created locally
@@ -45,8 +45,18 @@ Create a new folder in the desired position on you pc. To keep things simple,
 we create a new folder in desktop. Open Terminal on macOS/Linux or PowerShell 
 on Windows and run: 
 
+#### macOS/Linux
+
 ```bash
 cd ~/Desktop
+mkdir python_code
+cd python_code
+```
+
+#### Windows PowerShell
+
+```powershell
+cd $HOME\Desktop
 mkdir python_code
 cd python_code
 ```
@@ -54,11 +64,11 @@ cd python_code
 Open Terminal on macOS/Linux or PowerShell on Windows and run:
 
 ```bash
-git clone https://github.com/SimoneGnaccarini/solubility-analysis.git
-cd solubility-analysis
+git clone https://github.com/SimoneGnaccarini/transport-properties-analysis.git
+cd transport-properties-analysis
 ```
 
-All the following commands must be run from the `solubility-analysis` folder.
+All the following commands must be run from the `transport-properties-analysis` folder.
 
 ### 2. Create a virtual environment
 
@@ -176,12 +186,12 @@ Do not edit generated output files manually. Change the input data or the analys
 ## Running the project again
 
 After closing Terminal or restarting the computer, the environment must be reactivated. 
-Enter the solubility-analysis folder in terminal:
+Enter the transport-properties-analysis folder in terminal:
 
 ### macOS/Linux
 
 ```bash
-cd solubility-analysis
+cd ~/Desktop/python_code/transport-properties-analysis
 source .venv/bin/activate
 python SOLUBILITY/solubility_PIM_DMPB_QTB_CO2.py
 ```
@@ -189,21 +199,69 @@ python SOLUBILITY/solubility_PIM_DMPB_QTB_CO2.py
 ### Windows PowerShell
 
 ```powershell
-cd path\to\solubility-analysis
+cd $HOME\Desktop\python_code\solubility-analysis
 .venv\Scripts\Activate.ps1
-python SOLUBILITY/main.py
+python SOLUBILITY/msolubility_PIM_DMPB_QTB_CO2.py
 ```
 
 ## Updating the project
 
-Save or commit your own modifications before updating. Then, from the repository root:
+This section is only needed when a newer version of the project has been
+published on GitHub. It is not required every time the analysis is run.
+
+First, move into the repository folder.
+
+### macOS/Linux
 
 ```bash
-git pull
-python -m pip install -r requirements.txt
+cd ~/Desktop/python_code/solubility-analysis
 ```
 
-Reinstalling the requirements is important when dependencies or the validated `transport-models` version have changed.
+### Windows PowerShell
+
+```powershell
+cd $HOME\Desktop\python_code\solubility-analysis
+```
+
+Check whether the local repository contains modifications:
+
+```bash
+git status
+```
+
+If Git reports:
+
+```bash
+nothing to commit, working tree clean
+```
+
+download the latest changes from GitHub:
+
+```bash
+git pull --rebase
+```
+
+If requirements.txt has changed, activate the virtual environment and update the installed dependencies.
+
+### macOS/Linux
+
+```bash
+source .venv/bin/activate
+python -m pip install --upgrade -r requirements.txt
+python -m pip check
+```
+
+### Windows PowerShell
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade -r requirements.txt
+python -m pip check
+```
+
+The dependencies do not need to be reinstalled when only analysis scripts, data files, or documentation have changed.
+
+If git status reports local modifications, commit or save them before running git pull --rebase. If Git reports a conflict, do not delete files and do not use git push --force.
 
 ## Clean installation test
 
@@ -212,8 +270,8 @@ To check the project as if it were installed on a new computer, use a temporary 
 ```bash
 mkdir clean-install-test
 cd clean-install-test
-git clone https://github.com/SimoneGnaccarini/solubility-analysis.git
-cd solubility-analysis
+git clone https://github.com/SimoneGnaccarini/transport-properties-analysis.git
+cd transport-properties-analysis
 ```
 
 Create a new virtual environment, install `requirements.txt`, and run the analysis using the instructions above. Do not copy your existing `.venv`, `OUTPUT`, or untracked local files into this test folder.
@@ -269,7 +327,7 @@ OUTPUT_DIR = Path(__file__).resolve().parents[1] / "OUTPUT"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 ```
 
-## Reproducibility recommendations
+## Reproducibility recommendations for maintainers
 
 - Pin the validated `transport-models` version to a release tag or exact commit.
 - Keep raw input data unchanged.
