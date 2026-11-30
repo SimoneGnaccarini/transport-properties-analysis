@@ -175,12 +175,13 @@ Do not edit generated output files manually. Change the input data or the analys
 
 ## Running the project again
 
-After closing Terminal or restarting the computer, the environment must be reactivated.
+After closing Terminal or restarting the computer, the environment must be reactivated. 
+Enter the solubility-analysis folder in terminal:
 
 ### macOS/Linux
 
 ```bash
-cd path/to/solubility-analysis
+cd solubility-analysis
 source .venv/bin/activate
 python SOLUBILITY/solubility_PIM_DMPB_QTB_CO2.py
 ```
@@ -251,20 +252,6 @@ Make sure the virtual environment is active, then reinstall the dependencies:
 ```bash
 python -m pip install -r requirements.txt
 python -m pip check
-```
-
-### Transport Models cannot be installed
-
-Confirm that `requirements.txt` uses the real repository address and not `USERNAME`:
-
-```text
-transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master
-```
-
-Also confirm that Git is installed:
-
-```bash
-git --version
 ```
 
 ### Input file not found
