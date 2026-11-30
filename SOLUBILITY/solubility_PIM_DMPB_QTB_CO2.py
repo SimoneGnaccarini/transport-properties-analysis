@@ -8,8 +8,19 @@ from rich.console import Console
 from rich.table import Table
 from scipy.optimize import minimize
 
+import sys
+
+# ... altri import standard ...
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import EXP_DATA.PIM_DMPB_QTB_CO2 as PIM_CO2
 import transport_models.solubility_model as sol_models
+
+#import EXP_DATA.PIM_DMPB_QTB_CO2 as PIM_CO2
+#import transport_models.solubility_model as sol_models
 
 
 # ---------------------------------------------------- PATHS ------------------------------------------------------ #
@@ -35,6 +46,7 @@ P_fit = np.linspace(0, 0.05, 100)
 k_h_guess = 1.0
 C_prime_guess = 1
 b_guess = 1
+K_agg_guess = 1.0
 n_guess = 1.0
 params = np.array([k_h_guess, C_prime_guess, b_guess, K_agg_guess, n_guess])
 
