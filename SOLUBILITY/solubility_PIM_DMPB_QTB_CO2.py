@@ -17,7 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import EXP_DATA.PIM_DMPB_QTB_CO2 as PIM_CO2
-import transport_models.solubility_model as sol_models
+import transport_models.solubility_models as sol_models
 
 #import EXP_DATA.PIM_DMPB_QTB_CO2 as PIM_CO2
 #import transport_models.solubility_model as sol_models

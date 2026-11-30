@@ -8,9 +8,9 @@ This repository contains **experimental data and executable analysis scripts**. 
 
 ```text
 transport-properties-analysis/
-├── EXP_DATA/           # Experimental input data, generally CSV files
+├── EXP_DATA/           # Experimental input data, .py file
 ├── SOLUBILITY/         # Executable solubility-analysis scripts
-├── OUTPUT/             # Generated figures and results, created locally
+├── OUTPUT/             # Store figures and results, created locally
 ├── requirements.txt    # Python dependencies
 ├── .gitignore          # Files and folders that Git must not track
 └── README.md           # Installation and usage instructions
@@ -206,19 +206,16 @@ Input data are stored in:
 EXP_DATA/
 ```
 
-Do not change the expected filenames or column headers unless the corresponding analysis script is also updated.
+Do not change the expected filenames unless the corresponding analysis script is also updated.
 
 Before running an analysis, verify that:
 
 - the required input file is present in `EXP_DATA/`;
-- the filename and extension are correct;
-- the column names match those expected by the Python script;
+- the filename are correct;
 - the numerical decimal separator is correct;
 - pressure, temperature, solubility, diffusivity, and permeability use the units expected by the script;
 - missing values are handled correctly;
 - the raw experimental data have not been modified accidentally.
-
-File and folder names can be case-sensitive, particularly on Linux systems.
 
 ## Generated results
 
@@ -227,10 +224,6 @@ The analysis should save generated files in:
 ```text
 OUTPUT/
 ```
-
-The `OUTPUT` folder can be excluded from Git if all its contents can be reproduced from the tracked code and input data.
-
-Do not edit generated output files manually. To change the results, modify the input data or the analysis settings and run the script again.
 
 ## Running the project again
 
@@ -541,41 +534,6 @@ transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@
 Replace `COMMIT_HASH` with the complete Git commit hash of the validated version.
 
 Do not copy the example containing `COMMIT_HASH` directly into `requirements.txt` without replacing the placeholder.
-
-### Reproducibility
-
-To improve reproducibility:
-
-- keep the original experimental data unchanged;
-- document all required input filenames, column names, and units;
-- record the Python version used for validated analyses;
-- pin `transport-models` to a release tag or exact commit;
-- run the project in a clean virtual environment before publishing results;
-- add an automated end-to-end test using a small example dataset;
-- consider using GitHub Actions to test installation and execution after each push.
-
-### Testing supported Python versions
-
-Do not claim compatibility with every version later than Python 3.10 unless those versions have been tested.
-
-After testing, document the verified versions explicitly. For example:
-
-```text
-Tested with Python 3.10, 3.11, and 3.12.
-```
-
-### Expected maintenance checks
-
-Before publishing a new validated version:
-
-1. create a fresh virtual environment;
-2. install the dependencies from `requirements.txt`;
-3. run `python -m pip check`;
-4. run all analysis scripts on representative datasets;
-5. inspect the generated numerical results and figures;
-6. create a release tag in `transport-models`;
-7. update the required `transport-models` version in `requirements.txt`;
-8. repeat the clean-installation test.
 
 ## License
 
