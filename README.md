@@ -41,6 +41,16 @@ python3 --version
 
 ### 1. Download the repository
 
+Create a new folder in the desired position on you pc. To keep things simple,
+we create a new folder in desktop. Open Terminal on macOS/Linux or PowerShell 
+on Windows and run: 
+
+```bash
+cd ~/Desktop
+mkdir python_code
+cd python_code
+```
+
 Open Terminal on macOS/Linux or PowerShell on Windows and run:
 
 ```bash
@@ -114,7 +124,7 @@ No broken requirements found.
 Then verify that the analysis script can at least be loaded by Python:
 
 ```bash
-python -m py_compile SOLUBILITY/main.py
+python -m py_compile SOLUBILITY/solubility_PIM_DMPB_QTB_CO2.py
 ```
 
 If the command finishes without printing an error, Python can parse the file and find no syntax errors. This does not yet prove that the complete analysis works.
@@ -124,7 +134,7 @@ If the command finishes without printing an error, Python can parse the file and
 From the repository root, with the virtual environment active, run:
 
 ```bash
-python SOLUBILITY/main.py
+python SOLUBILITY/solubility_PIM_DMPB_QTB_CO2.py
 ```
 
 Do not run the command from inside the `SOLUBILITY` folder unless the code is explicitly designed for that working directory. Running from the repository root helps relative paths resolve consistently.
@@ -157,20 +167,6 @@ A value of `0` indicates that the program ended normally.
 
 Place input files in `EXP_DATA/` without changing the expected filenames or column headers.
 
-Before running the analysis, verify:
-
-- the file format is the one expected by the script, normally CSV;
-- decimal numbers use the expected decimal separator;
-- column names match those used by the Python code;
-- units match those expected by the model;
-- files are not open exclusively in another program.
-
-Document the required filenames, columns, and units here once they are fixed. A recommended table is:
-
-| File | Required columns | Units | Description |
-|---|---|---|---|
-| `example.csv` | `column_1`, `column_2` | specify units | replace with the real input specification |
-
 ## Generated results
 
 The analysis should save generated files in `OUTPUT/`. This folder can normally be excluded from Git if every result can be reproduced from the tracked code and input data.
@@ -186,7 +182,7 @@ After closing Terminal or restarting the computer, the environment must be react
 ```bash
 cd path/to/solubility-analysis
 source .venv/bin/activate
-python SOLUBILITY/main.py
+python SOLUBILITY/solubility_PIM_DMPB_QTB_CO2.py
 ```
 
 ### Windows PowerShell
