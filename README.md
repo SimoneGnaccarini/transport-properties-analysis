@@ -1,602 +1,295 @@
 # Solubility Analysis
 
-Python project for fitting experimental gas-solubility data, printing fitted parameters in the terminal, and generating scientific plots.
+Analysis of experimental gas-solubility data using the reusable models provided by [`transport-models`](https://github.com/SimoneGnaccarini/transport-models).
 
-This repository uses the separate [`transport-models`](https://github.com/SimoneGnaccarini/transport-models) package for the mathematical models and fitting functions.
-
----
+This repository contains **experimental data and executable analysis scripts**. The reusable scientific functions are maintained separately in `transport-models` so that they can also be used by other research projects.
 
 ## Repository structure
 
 ```text
 solubility-analysis/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── EXP_DATA/
-│   ├── __init__.py
-│   └── PIM_DMPB_QTB_CO2.py
-├── SOLUBILITY/
-│   ├── __init__.py
-│   └── 01_solubility_PIM_CO2.py
-└── OUTPUT/
+├── EXP_DATA/           # experimental input data, generally CSV files
+├── SOLUBILITY/         # executable analysis scripts
+├── OUTPUT/             # generated figures and results; created locally
+├── requirements.txt    # Python dependencies
+├── .gitignore          # files that Git must not track
+└── README.md           # installation and usage instructions
 ```
-
-The folders have the following purposes:
-
-- `EXP_DATA/` contains the experimental datasets used by the analysis scripts.
-- `SOLUBILITY/` contains the executable Python scripts for fitting the data and generating plots.
-- `OUTPUT/` contains generated figures and numerical results. This folder may be created automatically when the analysis is run.
-- `requirements.txt` lists all required Python packages and the validated version of `transport-models`.
-
----
 
 ## Requirements
 
-The project requires:
+Install the following programs before continuing:
 
-- Python 3.10 or later;
-- Python 3.12 recommended;
-- Git;
-- pip;
-- an Internet connection during the initial installation.
+- **Python 3.10 or later**: <https://www.python.org/downloads/>
+- **Git**: <https://git-scm.com/downloads>
+- An internet connection for the first installation
 
-The required Python packages are installed automatically from `requirements.txt`.
-
----
-
-# Installation
-
-## 1. Install Git, Python, and Visual Studio Code
-
-### Windows PowerShell
-
-Open PowerShell and run:
-
-```powershell
-winget install --id Git.Git -e
-winget install --id Python.Python.3.12 -e
-winget install --id Microsoft.VisualStudioCode -e
-```
-
-Close and reopen PowerShell, then verify the installation:
-
-```powershell
-git --version
-py --version
-code --version
-```
-
-### macOS
-
-Check whether Git and Python are already available:
+Check the installation:
 
 ```bash
+python --version
 git --version
+```
+
+On macOS/Linux, if `python` is not recognized, try:
+
+```bash
 python3 --version
 ```
 
-If macOS asks to install the Command Line Tools, accept the installation. Git can also be installed with:
+## First installation
 
-```bash
-xcode-select --install
-```
+### 1. Download the repository
 
-Install Visual Studio Code from its official website if it is not already installed.
-
----
-
-## 2. Clone the repository
-
-Open a terminal and run:
+Open Terminal on macOS/Linux or PowerShell on Windows and run:
 
 ```bash
 git clone https://github.com/SimoneGnaccarini/solubility-analysis.git
 cd solubility-analysis
 ```
 
-To open the project in Visual Studio Code:
+All the following commands must be run from the `solubility-analysis` folder.
 
-```bash
-code .
-```
+### 2. Create a virtual environment
 
-Alternatively, in Visual Studio Code:
+A virtual environment keeps this project's packages separate from the rest of the computer.
 
-1. press `Ctrl+Shift+P` on Windows or `Cmd+Shift+P` on macOS;
-2. select `Git: Clone`;
-3. paste:
-
-```text
-https://github.com/SimoneGnaccarini/solubility-analysis.git
-```
-
-4. choose a local folder;
-5. open the cloned repository.
-
----
-
-## 3. Create a virtual environment
-
-The virtual environment keeps the packages required by this project separate from other Python installations.
-
-Run the following commands from the root of the repository, where `requirements.txt` is located.
-
-### Windows PowerShell
-
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-If PowerShell reports that script execution is disabled, run:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
-
-Close and reopen PowerShell, then activate the environment again:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-### macOS or Linux
+#### macOS/Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-After activation, the terminal prompt should begin with:
+#### Windows PowerShell
 
-```text
-(.venv)
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
----
+After activation, `(.venv)` should appear at the beginning of the command line.
 
-## 4. Install the dependencies
+If PowerShell blocks activation, run:
 
-With the virtual environment active, run:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
+
+This changes the policy only for the current PowerShell session.
+
+### 3. Install the dependencies
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The `requirements.txt` file should contain the packages required by the executable scripts, for example:
+The `requirements.txt` file must include all external packages used by the analysis and the correct GitHub dependency for `transport-models`.
+
+For example, the `transport-models` line should have this form:
 
 ```text
-numpy>=1.26,<3
-scipy>=1.11,<2
-matplotlib>=3.8,<4
-rich>=13,<15
-transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master
 ```
 
-The last line installs the validated `v0.1.0` version of `transport-models` directly from GitHub. It is not necessary to clone `transport-models` separately.
+For reproducible research, replace `master` with a validated release tag or exact commit hash when one is available.
 
----
+### 4. Verify the installation
 
-## 5. Verify the installation
-
-Run:
+Check the installed packages:
 
 ```bash
-python -c "import numpy; import scipy; import matplotlib; import rich; import transport_models; print('Installation successful')"
+python -m pip check
+python -m pip show transport-models
 ```
 
-Expected output:
+`python -m pip check` should print:
 
 ```text
-Installation successful
+No broken requirements found.
 ```
 
-Check the installed model-package version:
+Then verify that the analysis script can at least be loaded by Python:
 
 ```bash
-python -c "import transport_models; print(transport_models.__version__)"
+python -m py_compile SOLUBILITY/main.py
 ```
 
-Expected output for the initial validated release:
+If the command finishes without printing an error, Python can parse the file and find no syntax errors. This does not yet prove that the complete analysis works.
 
-```text
-0.1.0
-```
+## Run the analysis
 
----
-
-## 6. Select the Python interpreter in Visual Studio Code
-
-1. press `Ctrl+Shift+P` on Windows or `Cmd+Shift+P` on macOS;
-2. search for `Python: Select Interpreter`;
-3. select the interpreter located inside `.venv`.
-
-Typical paths are:
-
-```text
-Windows: .venv\Scripts\python.exe
-macOS:   .venv/bin/python
-```
-
----
-
-# Running the analysis
-
-Always run the analysis from the root of the repository, not from inside the `SOLUBILITY` folder.
-
-The terminal should show `(.venv)` before the command prompt.
-
-Run:
-
-```bash
-python SOLUBILITY/01_solubility_PIM_CO2.py
-```
-
-If the executable file has a different name, replace `01_solubility_PIM_CO2.py` with the actual filename.
-
-For example:
+From the repository root, with the virtual environment active, run:
 
 ```bash
 python SOLUBILITY/main.py
 ```
 
-The script performs the following operations:
+Do not run the command from inside the `SOLUBILITY` folder unless the code is explicitly designed for that working directory. Running from the repository root helps relative paths resolve consistently.
 
-1. imports the experimental data from `EXP_DATA`;
-2. imports the mathematical functions from `transport_models`;
-3. fits the selected solubility model using SciPy;
-4. prints the fitted parameters and error metrics in the terminal;
-5. generates the solubility plot;
-6. saves figures and numerical results.
+## How to recognize a successful run
 
-Generated files should be saved in:
+A complete run is successful only if:
 
-```text
-OUTPUT/
-```
+1. the command ends without a Python traceback;
+2. the expected files are written to `OUTPUT/`;
+3. generated tables contain plausible numerical values rather than empty columns, `NaN`, or infinities;
+4. generated figures open correctly;
+5. the terminal returns to the command prompt with exit code zero.
 
-Possible output files include:
-
-```text
-OUTPUT/
-├── 01_solubility_PIM_CO2_image.png
-├── 01_solubility_PIM_CO2_image.pdf
-└── 01_solubility_PIM_CO2_results.npz
-```
-
----
-
-# Experimental data
-
-The experimental data are stored in Python modules inside `EXP_DATA`.
-
-Example:
-
-```text
-EXP_DATA/PIM_DMPB_QTB_CO2.py
-```
-
-The executable imports the dataset with:
-
-```python
-import EXP_DATA.PIM_DMPB_QTB_CO2 as PIM_CO2
-```
-
-The data module contains arrays such as:
-
-```python
-P_first_run = np.array([...])
-C_first_run = np.array([...])
-err_C_first_run = np.array([...])
-```
-
-Before running a new analysis, verify that:
-
-- pressure and concentration units are correct;
-- `P`, `C`, and `err_C` have the same number of elements;
-- diffusivity arrays and their uncertainties have compatible lengths;
-- the executable imports the correct file from `EXP_DATA`.
-
----
-
-# Using the transport models
-
-The analysis scripts import the model package with:
-
-```python
-import transport_models.solubility_model as sol_models
-```
-
-Example model evaluation:
-
-```python
-C_fit = sol_models.Park_model(
-    k_h,
-    C_prime,
-    b,
-    K_agg,
-    n,
-    pressure,
-)
-```
-
-Example error calculation:
-
-```python
-nrmse = sol_models.NRMSE(
-    experimental_concentration,
-    predicted_concentration,
-    number_of_points,
-)
-```
-
-The model functions should not be copied manually into this repository. They are installed from the version specified in `requirements.txt`.
-
----
-
-# Daily workflow
-
-Before starting work, open a terminal in the repository folder.
-
-## 1. Download the latest changes
+On macOS/Linux, inspect the exit code immediately after the run with:
 
 ```bash
-git pull
+echo $?
 ```
 
-## 2. Activate the virtual environment
-
-### Windows PowerShell
+On Windows PowerShell:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+$LASTEXITCODE
 ```
 
-### macOS or Linux
+A value of `0` indicates that the program ended normally.
 
-```bash
-source .venv/bin/activate
-```
+## Input data
 
-## 3. Update the installed packages if `requirements.txt` changed
+Place input files in `EXP_DATA/` without changing the expected filenames or column headers.
 
-```bash
-python -m pip install --upgrade -r requirements.txt
-```
+Before running the analysis, verify:
 
-## 4. Run the analysis
+- the file format is the one expected by the script, normally CSV;
+- decimal numbers use the expected decimal separator;
+- column names match those used by the Python code;
+- units match those expected by the model;
+- files are not open exclusively in another program.
 
-```bash
-python SOLUBILITY/01_solubility_PIM_CO2.py
-```
+Document the required filenames, columns, and units here once they are fixed. A recommended table is:
 
-## 5. Deactivate the environment when finished
+| File | Required columns | Units | Description |
+|---|---|---|---|
+| `example.csv` | `column_1`, `column_2` | specify units | replace with the real input specification |
 
-```bash
-deactivate
-```
+## Generated results
 
----
+The analysis should save generated files in `OUTPUT/`. This folder can normally be excluded from Git if every result can be reproduced from the tracked code and input data.
 
-# Updating `transport-models`
+Do not edit generated output files manually. Change the input data or the analysis code and run the script again.
 
-The version used by this project is fixed in `requirements.txt`.
+## Running the project again
 
-For example:
+After closing Terminal or restarting the computer, the environment must be reactivated.
 
-```text
-transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0
-```
-
-If the validated version is updated to `v0.1.1`, replace the line with:
-
-```text
-transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.1
-```
-
-Then reinstall the project dependencies:
-
-```bash
-python -m pip install --upgrade -r requirements.txt
-```
-
-Verify the installed version:
-
-```bash
-python -c "import transport_models; print(transport_models.__version__)"
-```
-
----
-
-# Saving changes to GitHub
-
-Changes made locally are not uploaded automatically.
-
-Before modifying the project:
-
-```bash
-git pull
-```
-
-After completing a coherent modification:
-
-```bash
-git status
-git add .
-git commit -m "Describe the change clearly"
-git push
-```
-
-Examples of useful commit messages:
-
-```text
-Add PIM CO2 experimental dataset
-Update Park-model initial parameters
-Fix diffusivity uncertainty array
-Improve solubility plot labels
-Add new solubility analysis script
-```
-
-Do not commit:
-
-- `.venv/`;
-- `__pycache__/`;
-- passwords, tokens, or API keys;
-- confidential data without authorization;
-- temporary files generated by Python or Visual Studio Code.
-
----
-
-# Troubleshooting
-
-## `ModuleNotFoundError: No module named 'transport_models'`
-
-Make sure the virtual environment is active, then run:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Check the package:
-
-```bash
-python -m pip show transport-models
-```
-
----
-
-## `ModuleNotFoundError: No module named 'EXP_DATA'`
-
-Run the script from the repository root:
+### macOS/Linux
 
 ```bash
 cd path/to/solubility-analysis
-python SOLUBILITY/01_solubility_PIM_CO2.py
+source .venv/bin/activate
+python SOLUBILITY/main.py
 ```
-
-Do not run the script after changing directory to `SOLUBILITY`.
-
----
-
-## `git: command not found` or Git is not recognized
-
-### Windows
-
-```powershell
-winget install --id Git.Git -e
-```
-
-Close and reopen the terminal, then verify:
-
-```powershell
-git --version
-```
-
-### macOS
-
-```bash
-xcode-select --install
-```
-
----
-
-## `Could not resolve host: github.com`
-
-This indicates a network or DNS problem rather than an error in the repository.
-
-Check the connection:
-
-```bash
-ping github.com
-```
-
-Try opening GitHub in a browser, reconnecting to Wi-Fi, or temporarily disabling a VPN before repeating `git pull`, `git push`, or the package installation.
-
----
-
-## The plot is not displayed
-
-First check whether the figure was saved in:
-
-```text
-OUTPUT/
-```
-
-The script may save the graph even if no interactive window is displayed.
-
-The plotting section should include commands similar to:
-
-```python
-plt.savefig(
-    OUTPUT_DIR / "01_solubility_PIM_CO2_image.png",
-    dpi=600,
-    bbox_inches="tight",
-)
-plt.show()
-```
-
----
-
-## Recreate the virtual environment
-
-If the environment is damaged, it can be deleted and recreated without deleting the source code or experimental data.
 
 ### Windows PowerShell
 
 ```powershell
-deactivate
-Remove-Item -Recurse -Force .venv
-py -3.12 -m venv .venv
+cd path\to\solubility-analysis
 .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python SOLUBILITY/main.py
 ```
 
-### macOS or Linux
+## Updating the project
+
+Save or commit your own modifications before updating. Then, from the repository root:
 
 ```bash
-deactivate
-rm -rf .venv
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+git pull
 python -m pip install -r requirements.txt
 ```
 
----
+Reinstalling the requirements is important when dependencies or the validated `transport-models` version have changed.
 
-# Quick start
+## Clean installation test
 
-## Windows PowerShell
+To check the project as if it were installed on a new computer, use a temporary folder outside your normal project copy:
+
+```bash
+mkdir clean-install-test
+cd clean-install-test
+git clone https://github.com/SimoneGnaccarini/solubility-analysis.git
+cd solubility-analysis
+```
+
+Create a new virtual environment, install `requirements.txt`, and run the analysis using the instructions above. Do not copy your existing `.venv`, `OUTPUT`, or untracked local files into this test folder.
+
+A proper clean-install test should be performed on:
+
+- the operating system used by the intended user;
+- a supported Python version;
+- a fresh virtual environment;
+- only files obtained from GitHub.
+
+## Troubleshooting
+
+### `git` is not recognized
+
+Install Git from <https://git-scm.com/downloads>, close and reopen Terminal/PowerShell, then run:
+
+```bash
+git --version
+```
+
+### `python` is not recognized on Windows
+
+Try:
 
 ```powershell
-git clone https://github.com/SimoneGnaccarini/solubility-analysis.git
-cd solubility-analysis
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python SOLUBILITY/01_solubility_PIM_CO2.py
+py --version
 ```
 
-## macOS or Linux
+When installing Python from python.org, enable **Add Python to PATH**.
+
+### `No module named ...`
+
+Make sure the virtual environment is active, then reinstall the dependencies:
 
 ```bash
-git clone https://github.com/SimoneGnaccarini/solubility-analysis.git
-cd solubility-analysis
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python SOLUBILITY/01_solubility_PIM_CO2.py
+python -m pip check
 ```
 
----
+### Transport Models cannot be installed
 
-# Author
+Confirm that `requirements.txt` uses the real repository address and not `USERNAME`:
 
-Simone Gnaccarini
+```text
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master
+```
 
-PhD research code for experimental gas-solubility analysis, model fitting, and scientific data visualization.
+Also confirm that Git is installed:
+
+```bash
+git --version
+```
+
+### Input file not found
+
+Run the script from the repository root and check the exact filename, capitalization, and extension in `EXP_DATA/`. File names are case-sensitive on many systems.
+
+### Output folder not found
+
+The script should create it when necessary. In Python, this is commonly done with:
+
+```python
+from pathlib import Path
+
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "OUTPUT"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+```
+
+## Reproducibility recommendations
+
+- Pin the validated `transport-models` version to a release tag or exact commit.
+- Keep raw input data unchanged.
+- Record Python and package versions used for published results.
+- Add at least one automated end-to-end test that runs on a small example dataset.
+- Consider a GitHub Actions workflow that performs installation and tests on every push.
